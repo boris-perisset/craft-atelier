@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if title is defined %}{{ title }} - {% endif %}Atelier Périsset</title>
+    <link rel="stylesheet" href="{{ siteUrl }}assets/css/main.css">
+    {% if craft.app.config.general.devMode %}
+        <style>
+            /* Development styles */
+        </style>
+    {% endif %}
+</head>
+<body>
+    <header class="site-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <a href="{{ siteUrl }}" class="logo">Atelier Périsset</a>
+                <ul class="nav-menu">
+                    <li><a href="{{ url('services') }}">Services</a></li>
+                    <li><a href="{{ url('projekte') }}">Projekte</a></li>
+                    <li><a href="{{ url('kontakt') }}">Kontakt</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <p>&copy; {{ "now"|date("Y") }} Atelier Périsset GmbH</p>
+        </div>
+    </footer>
+</body>
+</html>
+

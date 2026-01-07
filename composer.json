@@ -1,0 +1,43 @@
+{
+    "name": "atelier-perisset/craft-atelier",
+    "description": "Atelier Périsset Website mit Craft CMS",
+    "type": "project",
+    "keywords": ["craft", "cms", "craftcms", "project"],
+    "license": "MIT",
+    "homepage": "https://atelier-perisset.ch",
+    "support": {
+        "email": "hallo@atelier-perisset.ch",
+        "issues": "https://github.com/atelier-perisset/craft-atelier/issues",
+        "source": "https://github.com/atelier-perisset/craft-atelier"
+    },
+    "require": {
+        "php": ">=8.0.2",
+        "craftcms/cms": "^4.0.0",
+        "craftcms/redactor": "^3.0.0"
+    },
+    "require-dev": {
+        "craftcms/generator": "^1.0.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "modules\\": "modules/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true,
+            "craftcms/plugin-installer": true
+        },
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "@php craft install/craft --interactive=0 || true"
+        ],
+        "post-update-cmd": [
+            "@php craft up"
+        ]
+    }
+}
+

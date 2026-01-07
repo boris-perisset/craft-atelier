@@ -1,0 +1,21 @@
+# Craft
+/.env
+/config/license.key
+/storage/*
+!/storage/.gitignore
+/vendor/
+/web/cpresources/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+
